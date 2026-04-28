@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canopy × Google Cloud — Technology Leaders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-900: #0A1628;
+    --blue-800: #0D2240;
+    --blue-700: #0D47A1;
+    --blue-500: #1A73E8;
+    --blue-200: #C5D9F9;
+    --blue-100: #E8F0FE;
+    --teal:     #00897B;
+    --teal-lt:  #E0F2F1;
+    --amber:    #E8710A;
+    --slate:    #5F6368;
+    --mid:      #3C4043;
+    --white:    #FFFFFF;
+    --off-white: #F8F9FA;
+    --mono: 'DM Mono', monospace;
+    --serif: 'DM Serif Display', serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--white); color: var(--mid); overflow-x: hidden; }
+
+  /* ── NAV ────────────────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,22,40,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem; height: 64px;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 12px; }
+  .nav-brand-text { font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; color: rgba(255,255,255,0.5); }
+  .nav-brand-name { font-family: var(--serif); font-size: 18px; color: var(--white); }
+  .nav-tag {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+    color: var(--blue-500); background: rgba(26,115,232,0.12);
+    padding: 4px 10px; border-radius: 2px; border: 1px solid rgba(26,115,232,0.3);
+  }
+  .nav-cta {
+    font-family: var(--sans); font-size: 13px; font-weight: 600;
+    color: var(--white); background: var(--blue-700);
+    padding: 8px 20px; border-radius: 4px; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--blue-500); }
+
+  /* ── HERO ───────────────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh; background: var(--blue-900);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 3rem 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(13,71,161,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(0,137,123,0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-inner { max-width: 900px; position: relative; z-index: 1; }
+
+  .hero-eyebrow {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em;
+    color: var(--teal); text-transform: uppercase; margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 32px; height: 1px; background: var(--teal);
+  }
+
+  .hero h1 {
+    font-family: var(--serif); font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.15; color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--blue-200); }
+
+  .hero-sub {
+    font-size: 1.125rem; line-height: 1.7; color: rgba(255,255,255,0.55);
+    max-width: 580px; margin-bottom: 2.5rem; font-weight: 300;
+  }
+  .hero-sub strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: var(--sans); font-size: 14px; font-weight: 600;
+    color: var(--white); background: var(--blue-700);
+    padding: 14px 28px; border-radius: 4px; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--blue-500); transform: translateY(-1px); }
+  .btn-ghost {
+    font-size: 14px; color: rgba(255,255,255,0.6);
+    text-decoration: none; display: flex; align-items: center; gap: 6px;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--white); }
+
+  .hero-stat-bar {
+    display: flex; gap: 0; margin-top: 5rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px; overflow: hidden;
+    max-width: 640px;
+  }
+  .hero-stat {
+    flex: 1; padding: 1.25rem 1.5rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat-val {
+    font-family: var(--mono); font-size: 22px; font-weight: 500;
+    color: var(--white); display: block; margin-bottom: 4px;
+  }
+  .hero-stat-label {
+    font-size: 11px; color: rgba(255,255,255,0.35);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  /* ── IDC BANNER ─────────────────────────────────────────────────── */
+  .idc-banner {
+    background: var(--blue-800); border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 1.25rem 3rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .idc-badge {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+    color: var(--blue-200); background: rgba(197,217,249,0.1);
+    padding: 4px 10px; border: 1px solid rgba(197,217,249,0.2);
+    border-radius: 2px; white-space: nowrap;
+  }
+  .idc-text {
+    font-size: 13.5px; color: rgba(255,255,255,0.6); flex: 1;
+    font-style: italic;
+  }
+  .idc-text strong { color: rgba(255,255,255,0.85); font-style: normal; font-weight: 500; }
+  .idc-cta {
+    font-size: 13px; color: var(--blue-200); text-decoration: underline;
+    cursor: pointer; white-space: nowrap; transition: color 0.2s;
+  }
+  .idc-cta:hover { color: var(--white); }
+
+  /* ── SECTION CONTAINERS ─────────────────────────────────────────── */
+  section { padding: 6rem 3rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--blue-500); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--blue-500); }
+  .section-h2 {
+    font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.2; color: var(--blue-900); margin-bottom: 1rem;
+  }
+  .section-sub { font-size: 1rem; color: var(--slate); line-height: 1.7; max-width: 580px; margin-bottom: 3rem; }
+
+  /* ── VALUE PROPS ────────────────────────────────────────────────── */
+  .value-section { background: var(--off-white); }
+  .value-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5px; background: var(--blue-200); border: 1.5px solid var(--blue-200); border-radius: 8px; overflow: hidden; }
+  .value-card {
+    background: var(--white); padding: 2.5rem 2rem;
+    position: relative;
+  }
+  .value-card::before {
+    content: attr(data-num);
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+    color: var(--blue-200); position: absolute; top: 1.5rem; right: 1.5rem;
+  }
+  .value-icon {
+    width: 44px; height: 44px; margin-bottom: 1.25rem;
+    background: var(--blue-100); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .value-icon svg { width: 22px; height: 22px; color: var(--blue-700); }
+  .value-title {
+    font-family: var(--serif); font-size: 1.3rem; color: var(--blue-900);
+    margin-bottom: 0.75rem; line-height: 1.3;
+  }
+  .value-body { font-size: 14px; line-height: 1.7; color: var(--slate); }
+  .value-metric {
+    margin-top: 1.25rem; padding-top: 1.25rem;
+    border-top: 1px solid var(--blue-100);
+    font-family: var(--mono); font-size: 13px; color: var(--blue-700);
+  }
+
+  /* ── CONTENT RESOURCES ──────────────────────────────────────────── */
+  .resources-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .resource-card {
+    border: 1px solid #E0E0E0; border-radius: 8px; overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .resource-card:hover { box-shadow: 0 12px 40px rgba(13,71,161,0.12); transform: translateY(-2px); }
+  .resource-thumb {
+    height: 160px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .resource-thumb.idc { background: linear-gradient(135deg, #0D2240 0%, #0D47A1 100%); }
+  .resource-thumb.video { background: linear-gradient(135deg, #1A3A2A 0%, #00897B 100%); }
+  .resource-thumb.case { background: linear-gradient(135deg, #2D1B00 0%, #E8710A 100%); }
+  .resource-type {
+    position: absolute; top: 1rem; left: 1rem;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.7); background: rgba(0,0,0,0.3);
+    padding: 3px 8px; border-radius: 2px;
+  }
+  .resource-thumb-label {
+    font-family: var(--serif); font-size: 1.1rem; color: var(--white);
+    text-align: center; padding: 1.5rem; line-height: 1.3; z-index: 1;
+  }
+  .resource-body { padding: 1.5rem; }
+  .resource-title { font-size: 15px; font-weight: 600; color: var(--blue-900); margin-bottom: 0.5rem; line-height: 1.4; }
+  .resource-desc { font-size: 13px; color: var(--slate); line-height: 1.6; margin-bottom: 1rem; }
+  .resource-link {
+    font-size: 13px; font-weight: 600; color: var(--blue-500);
+    text-decoration: none; display: flex; align-items: center; gap: 4px;
+  }
+  .resource-link:hover { color: var(--blue-700); }
+
+  /* ── REGISTRATION ───────────────────────────────────────────────── */
+  .reg-section { background: var(--blue-900); }
+  .reg-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 440px; gap: 5rem; align-items: start; }
+  .reg-left .section-h2 { color: var(--white); }
+  .reg-left .section-sub { color: rgba(255,255,255,0.5); max-width: 100%; }
+
+  .reg-events { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .reg-event {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.25rem; border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px; background: rgba(255,255,255,0.03);
+  }
+  .reg-event-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--teal); flex-shrink: 0; margin-top: 5px;
+  }
+  .reg-event-city { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 2px; }
+  .reg-event-detail { font-size: 13px; color: rgba(255,255,255,0.4); }
+
+  .reg-form {
+    background: var(--white); border-radius: 8px;
+    padding: 2.5rem; position: sticky; top: 88px;
+  }
+  .reg-form-title {
+    font-family: var(--serif); font-size: 1.5rem; color: var(--blue-900); margin-bottom: 0.5rem;
+  }
+  .reg-form-sub { font-size: 13px; color: var(--slate); margin-bottom: 1.75rem; line-height: 1.6; }
+
+  .form-group { margin-bottom: 1.25rem; }
+  .form-label { font-size: 12px; font-weight: 600; color: var(--mid); margin-bottom: 6px; display: block; letter-spacing: 0.04em; }
+  .form-input, .form-select {
+    width: 100%; padding: 10px 14px;
+    border: 1px solid #D1D5DB; border-radius: 4px;
+    font-family: var(--sans); font-size: 14px; color: var(--mid);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: var(--white); appearance: none;
+  }
+  .form-input:focus, .form-select:focus {
+    outline: none; border-color: var(--blue-500);
+    box-shadow: 0 0 0 3px rgba(26,115,232,0.1);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit {
+    width: 100%; padding: 13px;
+    background: var(--blue-700); color: var(--white);
+    font-family: var(--sans); font-size: 14px; font-weight: 600;
+    border: none; border-radius: 4px; cursor: pointer;
+    transition: background 0.2s; margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--blue-500); }
+  .form-note { font-size: 11px; color: #9CA3AF; text-align: center; margin-top: 1rem; line-height: 1.5; }
+
+  /* ── SOCIAL PROOF ───────────────────────────────────────────────── */
+  .proof-section { background: var(--off-white); }
+  .proof-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+  .proof-card {
+    background: var(--white); border-radius: 8px; padding: 2rem;
+    border-left: 3px solid var(--blue-700);
+  }
+  .proof-quote { font-size: 15px; line-height: 1.7; color: var(--mid); font-style: italic; margin-bottom: 1.5rem; }
+  .proof-attr { font-size: 13px; color: var(--slate); }
+  .proof-attr strong { color: var(--mid); font-style: normal; display: block; margin-bottom: 2px; }
+
+  /* ── IDC WHITEPAPER SPOTLIGHT ───────────────────────────────────── */
+  .idc-section {
+    background: var(--blue-800); color: var(--white);
+    display: grid; /* handled in inner */
+  }
+  .idc-spotlight {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .idc-doc {
+    background: var(--blue-900); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px; padding: 2.5rem; position: relative;
+  }
+  .idc-doc::before {
+    content: 'IDC MarketScape 2025';
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
+    color: var(--blue-200); display: block; margin-bottom: 1.5rem;
+  }
+  .idc-doc-title { font-family: var(--serif); font-size: 1.4rem; color: var(--white); margin-bottom: 1rem; line-height: 1.3; }
+  .idc-doc-stat {
+    font-family: var(--mono); font-size: 2rem; color: var(--blue-200); font-weight: 500;
+    display: block; margin: 1.5rem 0 0.5rem;
+  }
+  .idc-doc-stat-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 1.5rem; }
+  .idc-download {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; color: var(--blue-200);
+    border: 1px solid rgba(197,217,249,0.3); padding: 9px 18px; border-radius: 4px;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .idc-download:hover { background: rgba(197,217,249,0.1); }
+
+  .idc-findings { display: flex; flex-direction: column; gap: 1.5rem; }
+  .idc-finding {
+    padding: 1.5rem; border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px; background: rgba(255,255,255,0.03);
+  }
+  .idc-finding-label {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
+    color: var(--teal); text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  .idc-finding-text { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.6; }
+
+  /* ── CANOPY COMMUNITY ───────────────────────────────────────────── */
+  .community-bar {
+    background: var(--teal-lt); padding: 2.5rem 3rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+  }
+  .community-bar-text { }
+  .community-bar-eyebrow {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
+    color: var(--teal); text-transform: uppercase; margin-bottom: 0.4rem;
+  }
+  .community-bar-title { font-family: var(--serif); font-size: 1.4rem; color: var(--blue-900); }
+  .community-bar-sub { font-size: 14px; color: var(--slate); margin-top: 4px; }
+  .btn-teal {
+    font-size: 14px; font-weight: 600; color: var(--white);
+    background: var(--teal); padding: 12px 24px; border-radius: 4px;
+    text-decoration: none; white-space: nowrap; transition: opacity 0.2s;
+  }
+  .btn-teal:hover { opacity: 0.88; }
+
+  /* ── FOOTER ─────────────────────────────────────────────────────── */
+  footer {
+    background: var(--blue-900); padding: 2.5rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.06); flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-brand { font-family: var(--serif); font-size: 16px; color: rgba(255,255,255,0.5); }
+  .footer-note { font-size: 12px; color: rgba(255,255,255,0.25); }
+
+  /* ── ANIMATIONS ─────────────────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-inner > * { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+  .hero-eyebrow    { animation-delay: 0.1s; }
+  .hero h1         { animation-delay: 0.25s; }
+  .hero-sub        { animation-delay: 0.38s; }
+  .hero-actions    { animation-delay: 0.5s; }
+  .hero-stat-bar   { animation-delay: 0.65s; }
+
+  @media (max-width: 900px) {
+    section { padding: 4rem 1.5rem; }
+    nav { padding: 0 1.5rem; }
+    .hero { padding: 100px 1.5rem 60px; }
+    .value-grid, .resources-grid, .proof-grid { grid-template-columns: 1fr; }
+    .reg-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .idc-spotlight { grid-template-columns: 1fr; gap: 3rem; }
+    .idc-banner, .community-bar { padding: 1.5rem; flex-direction: column; }
+    .hero-stat-bar { display: grid; grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <span class="nav-brand-name">Canopy</span>
+    <span class="nav-brand-text">×</span>
+    <span class="nav-brand-text">Google Cloud APAC</span>
+  </div>
+  <span class="nav-tag">FOR TECHNOLOGY LEADERS</span>
+  <a href="#register" class="nav-cta">Request Invitation</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Technology Leadership · APAC</div>
+    <h1>Your infrastructure<br>is already built for this.<br><em>Here's how to use it.</em></h1>
+    <p class="hero-sub">
+      GCP Marketplace now supports agentic AI, Gemini models, and Vertex AI deployment—
+      all within the environment your teams work in every day.
+      <strong>The organisations moving fastest are the ones who've made procurement
+      invisible to their engineers.</strong>
+    </p>
+    <div class="hero-actions">
+      <a href="#register" class="btn-primary">Request Roundtable Invitation</a>
+      <a href="#resources" class="btn-ghost">↓ Explore resources</a>
+    </div>
+
+    <div class="hero-stat-bar">
+      <div class="hero-stat">
+        <span class="hero-stat-val">$1M+</span>
+        <span class="hero-stat-label">Avg. annual savings</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-val">200+</span>
+        <span class="hero-stat-label">Countries & territories</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-val">Leader</span>
+        <span class="hero-stat-label">IDC MarketScape 2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IDC BANNER -->
+<div class="idc-banner">
+  <span class="idc-badge">IDC MARKETSCAPE 2025</span>
+  <span class="idc-text">
+    <strong>Google Cloud Marketplace</strong> ranked a Leader in the IDC MarketScape: Worldwide Hyperscaler Marketplaces 2025 Vendor Assessment — alongside Amazon and ahead of the broader market.
+  </span>
+  <span class="idc-cta" onclick="document.getElementById('idc-section').scrollIntoView({behavior:'smooth'})">Read the research →</span>
+</div>
+
+<!-- VALUE PROPS -->
+<section class="value-section">
+  <div class="section-inner">
+    <div class="section-eyebrow">What this means for you</div>
+    <h2 class="section-h2">The engineers move.<br>The procurement keeps up.</h2>
+    <p class="section-sub">GCP Marketplace is already embedded in the environment your teams use. The organisations extracting the most from it have closed the gap between engineering velocity and procurement process.</p>
+
+    <div class="value-grid">
+      <div class="value-card" data-num="01">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <div class="value-title">Deploy AI at engineering speed</div>
+        <div class="value-body">Agentic AI solutions, Gemini foundational models, and Vertex AI tools are now available in GCP Marketplace — procurable, testable, and deployable within the same workflow your teams already use. Pre-validated for enterprise security and compliance. No new approval cycle.</div>
+        <div class="value-metric">Vertex AI · Gemini · Agent ecosystem · A2A protocol</div>
+      </div>
+
+      <div class="value-card" data-num="02">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="value-title">One procurement rail for all of it</div>
+        <div class="value-body">Software, AI models, data sets, professional services, and containers — all on one platform, integrated with your GCP console, counting toward your existing commit. Your team doesn't need to build a new procurement process. They're already inside one.</div>
+        <div class="value-metric">Counting toward existing GCP commitment</div>
+      </div>
+
+      <div class="value-card" data-num="03">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="value-title">Enterprise-grade from day one</div>
+        <div class="value-body">Every Marketplace listing undergoes rigorous validation before appearing. Security, compliance, and feature parity with external product versions are built in. Your security team inherits that assurance — not another checklist.</div>
+        <div class="value-metric">Production-grade standards · Global compliance</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IDC WHITEPAPER SECTION -->
+<section class="idc-section" id="idc-section">
+  <div class="idc-spotlight">
+    <div class="idc-doc">
+      <div class="idc-doc-title">IDC MarketScape: Worldwide Hyperscaler Marketplaces 2025 Vendor Assessment</div>
+      <span class="idc-doc-stat">$1M+</span>
+      <div class="idc-doc-stat-label">Average annual cost savings for organisations that fully leverage cloud marketplace capabilities</div>
+      <a href="#" class="idc-download">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Research Excerpt
+      </a>
+    </div>
+
+    <div class="idc-findings">
+      <div class="section-eyebrow" style="color: var(--blue-200);">What IDC found</div>
+      <div class="idc-finding">
+        <div class="idc-finding-label">On AI procurement</div>
+        <div class="idc-finding-text">Agentic AI is transforming cloud marketplaces into dynamic, learning ecosystems — with AI agents available for purchase, deployment, and integration through the same procurement infrastructure already in place.</div>
+      </div>
+      <div class="idc-finding">
+        <div class="idc-finding-label">On deployment velocity</div>
+        <div class="idc-finding-text">GCP Marketplace's AI-driven discovery, conversational overlays, and contextual recommendations help teams identify and deploy solutions aligned with business objectives — without separate procurement cycles.</div>
+      </div>
+      <div class="idc-finding">
+        <div class="idc-finding-label">On enterprise readiness</div>
+        <div class="idc-finding-text">All Marketplace listings meet production-grade standards for security, compliance, and feature parity. Ongoing vulnerability monitoring and granular governance controls ensure enterprise clients can execute due diligence efficiently.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources">
+  <div class="section-inner">
+    <div class="section-eyebrow">Resources for technology leaders</div>
+    <h2 class="section-h2">Read, watch, and explore</h2>
+    <p class="section-sub">Research, case studies, and practitioner perspectives curated for CTOs and CIOs managing GCP at scale.</p>
+
+    <div class="resources-grid">
+      <div class="resource-card">
+        <div class="resource-thumb idc">
+          <span class="resource-type">WHITEPAPER</span>
+          <div class="resource-thumb-label">IDC MarketScape: Hyperscaler Marketplaces 2025</div>
+        </div>
+        <div class="resource-body">
+          <div class="resource-title">Google positioned as Leader in IDC 2025 Worldwide Hyperscaler Marketplace Assessment</div>
+          <div class="resource-desc">Independent analysis of capabilities, strategy, and AI-driven innovation across the hyperscaler marketplace landscape. 8-page executive excerpt.</div>
+          <a href="#" class="resource-link">Download excerpt →</a>
+        </div>
+      </div>
+
+      <div class="resource-card">
+        <div class="resource-thumb video">
+          <span class="resource-type">VIDEO</span>
+          <div class="resource-thumb-label">AI deployment velocity through GCP Marketplace</div>
+        </div>
+        <div class="resource-body">
+          <div class="resource-title">From model selection to production: what the Marketplace makes possible</div>
+          <div class="resource-desc">How engineering teams are using Vertex AI and Gemini deployments through GCP Marketplace to compress AI adoption cycles from months to weeks.</div>
+          <a href="#" class="resource-link">Watch now →</a>
+        </div>
+      </div>
+
+      <div class="resource-card">
+        <div class="resource-thumb case">
+          <span class="resource-type">CASE STUDY</span>
+          <div class="resource-thumb-label">GCP Marketplace in enterprise AI deployment</div>
+        </div>
+        <div class="resource-body">
+          <div class="resource-title">How an APAC enterprise moved AI from pilot to production in 6 weeks using Marketplace</div>
+          <div class="resource-desc">Procurement, security, and engineering alignment — and what made the difference when traditional channels would have added months of cycle time.</div>
+          <a href="#" class="resource-link">Read case study →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CANOPY SECTION -->
+<section id="canopy" style="background:white; border-top:1px solid #E0E0E0; padding:5.5rem 3rem;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div style="display:grid; grid-template-columns:1fr 420px; gap:5rem; align-items:start;">
+
+      <div>
+        <div class="sec-eyebrow" style="margin-bottom:1rem; display:flex; align-items:center; gap:10px;">
+          <span style="display:block; width:24px; height:1.5px; background:#1A73E8;"></span>
+          Community Platform
+        </div>
+        <h2 class="section-h2" style="margin-bottom:1rem;">Canopy</h2>
+        <p style="font-size:1.0625rem; color:var(--slate); line-height:1.75; max-width:520px; margin-bottom:2rem; font-weight:300;">
+          A peer community for <strong>select</strong> Finance, Procurement and Engineering leaders. Built around knowledge, peer networking, and recognition — not a vendor forum.
+        </p>
+        <div style="display:flex; flex-direction:column; gap:1px; background:#E0E0E0; border:1px solid #E0E0E0; border-radius:6px; overflow:hidden; margin-bottom:2.5rem;">
+          <div style="background:white; padding:1.25rem 1.5rem; display:grid; grid-template-columns:130px 1fr; gap:1.25rem;">
+            <div style="font-family:var(--mono); font-size:11px; font-weight:700; color:#1A73E8; letter-spacing:0.08em;">Knowledge</div>
+            <div style="font-size:14px; color:var(--slate); line-height:1.6;">IDC research, peer-authored decision stories, and practitioner content — distributed monthly. Created by members, for members.</div>
+          </div>
+          <div style="background:#F8F9FA; padding:1.25rem 1.5rem; display:grid; grid-template-columns:130px 1fr; gap:1.25rem;">
+            <div style="font-family:var(--mono); font-size:11px; font-weight:700; color:#1A73E8; letter-spacing:0.08em;">Networking</div>
+            <div style="font-size:14px; color:var(--slate); line-height:1.6;">Bi-monthly virtual roundtables and closed-door sessions. The right people in the right conversation — across Finance, Procurement and Engineering leadership.</div>
+          </div>
+          <div style="background:white; padding:1.25rem 1.5rem; display:grid; grid-template-columns:130px 1fr; gap:1.25rem;">
+            <div style="font-family:var(--mono); font-size:11px; font-weight:700; color:#1A73E8; letter-spacing:0.08em;">Recognition</div>
+            <div style="font-size:14px; color:var(--slate); line-height:1.6;">Contributors and Champions are featured as thought leaders, not customer references. Your story, your voice — amplified through Google Cloud and Younion channels.</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+          <div style="background:#E8F0FE; border:1px solid #1A73E833; border-radius:4px; padding:0.875rem 1.1rem;">
+            <div style="font-family:var(--mono); font-size:10px; font-weight:700; color:#1A73E8; margin-bottom:2px; letter-spacing:0.06em;">MEMBER</div>
+            <div style="font-size:12px; color:var(--slate);">Open entry · Virtual access</div>
+          </div>
+          <div style="color:#D1D5DB; font-size:1.2rem;">&#8594;</div>
+          <div style="background:#E8F0FE; border:1px solid #1A73E833; border-radius:4px; padding:0.875rem 1.1rem;">
+            <div style="font-family:var(--mono); font-size:10px; font-weight:700; color:#1A73E8; margin-bottom:2px; letter-spacing:0.06em;">CONTRIBUTOR</div>
+            <div style="font-size:12px; color:var(--slate);">Event attendees · Priority access</div>
+          </div>
+          <div style="color:#D1D5DB; font-size:1.2rem;">&#8594;</div>
+          <div style="background:#F5F0FF; border:1px solid #7C3AED33; border-radius:4px; padding:0.875rem 1.1rem;">
+            <div style="font-family:var(--mono); font-size:10px; font-weight:700; color:#7C3AED; margin-bottom:2px; letter-spacing:0.06em;">CHAMPION</div>
+            <div style="font-size:12px; color:var(--slate);">Earned · Amplified recognition</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Canopy virtual sign-up form -->
+      <div style="background:#F8F9FA; border:1px solid #E0E0E0; border-radius:6px; padding:2.5rem; border-top:3px solid #1A73E8; position:sticky; top:84px;">
+        <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#1A73E8; margin-bottom:0.75rem;">Virtual membership</div>
+        <div style="font-family:var(--serif); font-size:1.45rem; color:var(--navy); margin-bottom:0.5rem; line-height:1.2;">Join Canopy for a virtual invite</div>
+        <div style="font-size:13px; color:var(--slate); margin-bottom:1.75rem; line-height:1.6;">Not attending in person? Join as a Member and access virtual roundtables, IDC research, and peer insights from day one.</div>
+        <form>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.25rem;">
+            <div>
+              <label style="font-size:11px; font-weight:700; letter-spacing:0.06em; color:#3C4043; margin-bottom:6px; display:block; text-transform:uppercase;">First name</label>
+              <input type="text" placeholder="First name" style="width:100%; padding:10px 14px; border:1px solid #D1D5DB; border-radius:3px; font-size:14px; background:white; font-family:var(--sans);">
+            </div>
+            <div>
+              <label style="font-size:11px; font-weight:700; letter-spacing:0.06em; color:#3C4043; margin-bottom:6px; display:block; text-transform:uppercase;">Last name</label>
+              <input type="text" placeholder="Last name" style="width:100%; padding:10px 14px; border:1px solid #D1D5DB; border-radius:3px; font-size:14px; background:white; font-family:var(--sans);">
+            </div>
+          </div>
+          <div style="margin-bottom:1.25rem;">
+            <label style="font-size:11px; font-weight:700; letter-spacing:0.06em; color:#3C4043; margin-bottom:6px; display:block; text-transform:uppercase;">Work email</label>
+            <input type="email" placeholder="name@company.com" style="width:100%; padding:10px 14px; border:1px solid #D1D5DB; border-radius:3px; font-size:14px; background:white; font-family:var(--sans);">
+          </div>
+          <div style="margin-bottom:1.75rem;">
+            <label style="font-size:11px; font-weight:700; letter-spacing:0.06em; color:#3C4043; margin-bottom:6px; display:block; text-transform:uppercase;">Organisation</label>
+            <input type="text" placeholder="Company name" style="width:100%; padding:10px 14px; border:1px solid #D1D5DB; border-radius:3px; font-size:14px; background:white; font-family:var(--sans);">
+          </div>
+          <button type="submit" style="width:100%; padding:13px; background:#1A73E8; color:white; font-size:14px; font-weight:600; border:none; border-radius:3px; cursor:pointer; font-family:var(--sans); margin-bottom:1rem;">Join Canopy →</button>
+          <div style="font-size:11px; color:#9CA3AF; text-align:center; line-height:1.5;">No marketing emails. Community content and virtual events only.</div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- REGISTRATION -->
+<section class="reg-section" id="register">
+  <div style="max-width:1100px; margin:0 auto; padding:0; display:grid; grid-template-columns:1fr 440px; gap:5rem; align-items:start;">
+
+    <!-- Left column: heading + speakers + locations -->
+    <div>
+      <div class="section-eyebrow" style="color: var(--teal);">Closed CXO Roundtable</div>
+      <h2 class="section-h2" style="color:var(--white)">A peer conversation,<br>not a vendor session.</h2>
+      <p class="section-sub">Three region-specific roundtables for GCP technology leaders. Closed door. No presentations. Practitioners only.</p>
+<!-- Speakers — integrated into event section -->
+      <div style="margin-top:2.5rem;">
+        <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:#00897B; margin-bottom:1.25rem; display:flex; align-items:center; gap:10px;"><span style="width:20px; height:1px; background:#00897B; display:block;"></span>Session Speakers</div>
+
+        <!-- Dr Chris Marshall -->
+        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:6px; padding:1.5rem; margin-bottom:1rem; border-left:3px solid #00897B;">
+          <div style="display:flex; gap:0.875rem; align-items:flex-start;">
+            <img src="https://cdn.idc.com/RESOURCES/IMAGES/getFileImages/PRF005156/c_marshall_m.jpg" alt="Dr Chris Marshall" style="width:52px; height:52px; border-radius:50%; object-fit:cover; flex-shrink:0;" onerror="this.style.display='none'">
+            <div style="flex:1;">
+              <div style="font-size:14px; font-weight:700; color:var(--white); margin-bottom:2px;">Dr Chris Marshall</div>
+              <div style="font-size:12px; color:#00897B; font-weight:600; margin-bottom:2px;">VP, Data, Analytics, AI &amp; Sustainability Research</div>
+              <div style="font-size:11px; color:rgba(255,255,255,0.55); margin-bottom:0.75rem;">IDC Asia Pacific · Singapore</div>
+              <div style="font-size:13px; color:rgba(255,255,255,0.55); line-height:1.6;">Independent analyst insight — regional data, APAC-specific market intelligence, and a perspective that sits outside the vendor conversation.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Cloud SME -->
+        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:6px; padding:1.5rem; border-left:3px solid #1A73E8;">
+          <div style="display:flex; gap:0.875rem; align-items:flex-start;">
+            <div style="width:52px; height:52px; border-radius:50%; background:rgba(255,255,255,0.1); flex-shrink:0; display:flex; align-items:center; justify-content:center;">
+              <svg width="22" height="22" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:14px; font-weight:700; color:var(--white); margin-bottom:2px;">Google Cloud Subject Matter Expert</div>
+              <div style="font-size:12px; color:#1A73E8; font-weight:600; margin-bottom:2px;">GCP Marketplace · APAC</div>
+              <div style="font-size:11px; color:rgba(255,255,255,0.55); margin-bottom:0.75rem;">Confirmed per region</div>
+              <div style="font-size:13px; color:rgba(255,255,255,0.55); line-height:1.6;">Practitioner perspective on GCP Marketplace strategy — how enterprise accounts across APAC are structuring their approach, what's working, and where the roadmap is heading.</div>
+            </div>
+          </div>
+        </div>
+<!-- Locations — left column, below speakers -->
+  <div style="margin-top:2.5rem; display:flex; gap:1.25rem; flex-wrap:wrap;">
+    <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:#00897B; width:100%; margin-bottom:0.25rem; display:flex; align-items:center; gap:10px;"><span style="width:20px; height:1px; background:#00897B; display:block;"></span>Regional Sessions</div>
+      <div style="flex:1; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:6px; padding:1.5rem; border-top:3px solid #00897B;">
+        <div style="font-family:var(--mono); font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:0.625rem;">Location</div>
+        <div style="font-size:15px; font-weight:700; color:#FFFFFF; margin-bottom:0.5rem;">India — Bangalore</div>
+        <div style="font-family:var(--mono); font-size:9px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:0.375rem;">Theme</div>
+        <div style="font-size:13px; color:rgba(255,255,255,0.55); line-height:1.5; font-style:italic;">From Commit to Value — FinOps Maturity for GCP Marketplace</div>
+      </div>
+      <div style="flex:1; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:6px; padding:1.5rem; border-top:3px solid #00897B;">
+        <div style="font-family:var(--mono); font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:0.625rem;">Location</div>
+        <div style="font-size:15px; font-weight:700; color:#FFFFFF; margin-bottom:0.5rem;">SEA — Singapore</div>
+        <div style="font-family:var(--mono); font-size:9px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:0.375rem;">Theme</div>
+        <div style="font-size:13px; color:rgba(255,255,255,0.55); line-height:1.5; font-style:italic;">AI-led Procurement Transformation</div>
+      </div>
+      <div style="flex:1; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:6px; padding:1.5rem; border-top:3px solid #00897B;">
+        <div style="font-family:var(--mono); font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:0.625rem;">Location</div>
+        <div style="font-size:15px; font-weight:700; color:#FFFFFF; margin-bottom:0.5rem;">ANZ — Sydney</div>
+        <div style="font-family:var(--mono); font-size:9px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:0.375rem;">Theme</div>
+        <div style="font-size:13px; color:rgba(255,255,255,0.55); line-height:1.5; font-style:italic;">Marketplace-led Cost Efficiency</div>
+      </div>
+  </div>
+  </div>
+    </div>
+
+    <!-- Right column: form -->
+<div class="reg-form">
+      <div class="reg-form-title">Request an Invitation</div>
+      <div class="reg-form-sub">Invitations are by application. We'll confirm your place and send event details within 3 business days.</div>
+
+      <form>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First name</label>
+            <input type="text" class="form-input" placeholder="Ravi">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last name</label>
+            <input type="text" class="form-input" placeholder="Shankar">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Work email</label>
+          <input type="email" class="form-input" placeholder="name@company.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Organisation</label>
+          <input type="text" class="form-input" placeholder="Company name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Role</label>
+          <select class="form-select">
+            <option value="">Select your role</option>
+            <option>CTO</option>
+            <option>CIO</option>
+            <option>VP Engineering</option>
+            <option>VP Technology</option>
+            <option>Head of Cloud / Infrastructure</option>
+            <option>Other technology leadership</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Preferred region</label>
+          <select class="form-select">
+            <option value="">Select region</option>
+            <option>India (Bangalore)</option>
+            <option>SEA (Singapore)</option>
+            <option>ANZ (Sydney)</option>
+            <option>Virtual — any region</option>
+          </select>
+        </div>
+                <div style="margin-bottom:1.25rem; padding:1rem; background:#F0FFF8; border:1px solid #34A85333; border-radius:4px; display:flex; gap:0.75rem; align-items:flex-start;">
+          <input type="checkbox" id="canopy_enroll" checked style="margin-top:3px; flex-shrink:0; accent-color:#1A73E8; width:16px; height:16px; cursor:pointer;">
+          <label for="canopy_enroll" style="font-size:13px; color:#1B5E20; line-height:1.5; cursor:pointer;">
+            <strong style="display:block; margin-bottom:2px;">Also enrol me in Canopy</strong>
+            Join the peer community and get access to virtual roundtables, IDC research drops, and community content — even if you can't attend in person.
+          </label>
+        </div>
+        <button type="submit" class="form-submit">Request Invitation</button>
+        <div class="form-note">Invitations are selective. We'll review your request and respond within 3 business days. No marketing emails — just event confirmation.</div>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- CANOPY COMMUNITY BAR -->
+<div class="community-bar">
+  <div class="community-bar-text">
+    <div class="community-bar-eyebrow">Canopy Community</div>
+    <div class="community-bar-title">Not attending in person? Join Canopy for a virtual invite.</div>
+    <div class="community-bar-sub">A peer community for select Finance, Procurement and Engineering leaders. Knowledge · Networking · Recognition.</div>
+  </div>
+  <a href="#canopy" class="btn-teal">Learn about Canopy</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Canopy × Google Cloud APAC</div>
+  <div class="footer-note">A Younion Brand Experiences program. Confidential — for invited contacts only.</div>
+</footer>
+
+</body>
+</html>
